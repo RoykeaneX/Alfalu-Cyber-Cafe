@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+        <title>ALFALU CYBER</title>
+         <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet" href="style.css"/>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+        <script src="script.js" defer></script>
+    </head>
+    <body>    
+        <div class="Navbar">
+            <div class="logo">
+            <img src="logo.png" alt="logo" />
+            </div>
+              <button class="mobile-menu-toggle" type="button"
+                      aria-label="Open navigation menu" aria-expanded="false"
+                      aria-controls="site-navigation">
+                  <i class="fa-solid fa-bars"></i>
+              </button>
+              <div class="nav-links" id="site-navigation">   
+            <a href="#">Home</a>
+            <a href="#servicesId">Services</a>
+            <a href="#contactId">Contact</a>
+            <a href="#aboutId">About</a>
+
+              <div class="dropdown">
+                <button class="drop-button" onclick="toggleDropDown()">
+                    More <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-options"
+                id="dropdownOptions">
+                <a href="#featureId"><i class="fa-solid fa-star"></i> Features</a>
+                    <a href="#ratingsId"><i class="fa-solid fa-comments"></i> Testimonials</a>
+                     <a href="#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                     <a href="#printId"><i class="fa-solid fa-circle-question"></i> Printing</a>
+                </div>
+                </div>
+              </div>
+
+              <div class="space"></div>
+            <div class="nav-right">
+                <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark mode"><i class="fa-solid fa-sun"></i></button>
+            </div>
+
+            <div class="account-menu">
+            <button type="button" class="account" onclick="accountButton()" aria-expanded="false">
+                <i class="fa-regular fa-circle-user"></i> Account
+                <span><i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="dropdown-options" id="drop">
+                <a href="Login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+                <a href="Registration.html"><i class="fa-solid fa-user-plus"></i> Register</a>
+            </div>
+            </div>
+        </div>
+
+        <div class="marquee">
+            <marquee><i class="fa-solid fa-bullhorn"></i> 
+            Welcome to Alfalu cyber! your one stop digital service center!
+            Fast reliable & affordable computer services available here.
+            </marquee>
+        </div>
+
+        <div class="head-pic">
+            <div class="text-box">
+                <h1>ALFALU CYBER<br>CAFE</h1>
+                <p>
+                We offer Fast, Reliable & Affordable Computer Services.
+                Contact us today to learn more about our services.</p>
+                <br>
+                <a href="Registration.html" class="buttons"><i class="fa-solid fa-rocket"></i> Get started</a>
+                <a href="#servicesId" class="button">Our services</a>
+                <div class="slider-controls">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+        </div>
+
+         <section class="process-section" id="how-it-works">
+      <div class="container process-layout">
+        <div class="process-copy reveal">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> SIMPLE FROM THE START</div>
+          <h2>Getting things done<br>should feel <span>easy.</span></h2>
+          <p>We keep the process straightforward, so you can focus on what matters instead of fighting with technology.</p>
+          <a href="#contactId" class="button button-light">Let's get started <span>→</span></a>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal"><div class="step-num">1</div><div><h3>Tell us what you need</h3><p>Visit the cafe or contact us with a short description of your task.</p></div><span class="step-arrow">↗</span></div>
+          <div class="step reveal"><div class="step-num">2</div><div><h3>Choose your solution</h3><p>We'll explain the available options, expected turnaround and cost.</p></div><span class="step-arrow">↗</span></div>
+          <div class="step reveal"><div class="step-num">3</div><div><h3>Review and confirm</h3><p>Check your document or details before we complete the job.</p></div><span class="step-arrow">↗</span></div>
+          <div class="step reveal"><div class="step-num">4</div><div><h3>Collect and go</h3><p>Get your finished work in print or in the agreed digital format.</p></div><span class="step-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+        <section id="servicesId" class="reveal">
+        <div class="services">
+            <h1>Our Services</h1>
+            <p>We offer a wide range of computer services to meet your needs.</p>
+            </div>
+            </section>
+
+            <div class="printing">
+                <div class="print reveal">
+                <img src="scan.jpg" alt="printing" />
+                <h2>Printing and scanning</h2>
+                <p >We offer high-quality <br>printing and 
+                    scanning services<br> for all your documents and images.</p>
+            </div>
+            <div class="print reveal">
+                <img src="design.jpg" alt="printing" />
+                <h2>Poster design</h2>
+                <p >Fast service for design posters,<br>
+                    event cards brochures etc
+                with affordable <br>prices and friendly assistance</p>
+            </div>
+            <div class="print reveal">
+                <img src="access.jpg" alt="printing" />
+                <h2>Internet Access</h2>
+                <p>Fast internet access available.
+                Browse,<br> research & learn with us.</p>
+            </div>
+            </div>
+
+            <div class="print2 reveal">
+                <div class="pr reveal">
+                    <img src="lamination.jpg"alt="money">
+                    <h1>Lamination & binding</h1>
+                    <p>Get assistance with document,picture lamination<br>and document page
+                        binding</p>
+                </div>
+                <div class="pr reveal">
+                    <img src="cash.jpg"alt="money">
+                    <h1>Cash withdrawal</h1>
+                    <p>Withdraw or deposit cash in any bank <br>of your choice</p>
+                </div>
+                 <div class="pr reveal">
+                    <img src="admission.jpg"alt="money">
+                    <h1>Online form fill-up</h1>
+                    <p>Get assistance with document formatting, printing<br>
+                    and academic applications.</p>
+                </div>
+            </div>
+
+        <section class="wrapper">
+        <div class="promise-section reveal">
+        <h2> Your Everyday Digital Services Made Easier </h2>
+
+        <div class="promise-line"></div>
+           <p> Patient guidance. Thoughtful work. Practical solutions.</p>
+        </div>
+        
+                        
+           
+        <section class="about-section">
+            <div class="about-content reveal">
+            <span class="section-label"> A LITTLE ABOUT US</span>
+            <h1> Your neighbourhood <span>digital helper.</span></h1>
+            <p>Alfalu Cyber is built around a simple idea: everyone deserves access to useful technology
+            and help they can understand.</p> 
+
+            <p>Whether you arrive with a ready-to-print PDF or need someone to walk you through an online
+            task, we'll take the time to understand what
+            you need and explain the next steps.</p>
+
+            <div class="about-points">
+            <div class="point"> <span>✓</span>
+                <div>
+                    <h4>Clear communication</h4>
+                    <p>No confusing tech talk when plain language will do.</p>
+                </div>
+            </div>
+
+            <div class="point">
+                <span>✓</span>
+                <div>
+                    <h4>Careful handling</h4>
+                    <p>We treat your documents and information respectfully.</p>
+                </div>
+            </div>
+            <div class="point">
+                <span> ✓ </span>
+                <div>
+                    <h4>Useful solutions</h4>
+                    <p>Practical support focused on getting the job done.</p>
+                </div>
+            </div>
+            </div>
+            <a href="#contactId" class="about-link">
+            Come say hello ↗️
+            </a>
+            </div>
+             </section>
+            </section>
+            
+            <div class="important reveal">
+                <h1>Important online services</h1>
+                <p>Everything you need all in one place</p>
+                 </div>  
+
+            <div class="card">
+                <div class="cards reveal">
+                <img src="kra.png" alt="kra"><br>
+                <h2>KRA Services</h2><br>
+                <p>We provide assistance with KRA services,
+                     including registration, filing,and compliance.</p>
+                     </div>
+
+                     <div class="cards reveal">
+                <img src="ecitizen.png" alt="ecitizen"><br>
+                <h2>Ecitizen Services</h2><br>
+                <p>We provide assistance with Ecitizen services,
+                     including registration, filing,and compliance.</p>
+                     </div>
+
+                     <div class="cards reveal">
+                <img src="ntsa.jpg" alt="NTSA"><br>
+                <h2>NTSA Services</h2><br>
+                <p>We provide assistance with NTSA services,
+                     including registration, filing, and compliance.</p>
+                     </div>
+
+                     <div class="cards reveal">
+                <img src="helb.png" alt="helb"><br>
+                <h2>HELB Services</h2><br>
+                <p>We provide assistance with HELB services,<br>
+                     including registration, filing,<br>and compliance.</p>
+                     </div>
+            </div>
+
+            <div class="card2">
+                <div class="cards2 reveal">
+                <img src="nssf.jpg" alt="NSSF"><br>
+                <h2>NSSF Services</h2><br>
+                <p>We provide assistance with NSSF services,<br>
+                     including registration, filing,<br>and compliance.</p>
+                     </div>
+
+                <div class="cards2 reveal">
+                <img src="sha.jpg" alt="sha"><br>
+                <h2>SHA Services</h2><br>
+                <p>We provide assistance with SHA services,<br>
+                     including registration, filing,<br>and compliance.</p>
+                     </div>
+
+                     <div class="cards2 reveal">
+                <img src="kuccps.jpg" alt="kuccps"><br>
+                <h2>KUCCPS Services</h2><br>
+                <p>We provide assistance with KUCCPS services,<br>
+                     including registration, filing,<br>and compliance.</p>
+                     </div>
+
+                     <div class="cards2 reveal">
+                <img src="govt.png" alt="govt"><br>
+                <h2>All other Government Services</h2><br>
+                <p>We provide assistance with all other government services,<br>
+                     including registration, filing,<br>and compliance.</p>
+                     </div>
+            </div>
+            
+
+            <section class="wy" id="featureId">
+                <div class="wy-inner">
+                    <div class="wy-intro reveal">
+                        <span class="wy-label">ALFALU CYBER</span>
+                        <h2>Why Choose Us?</h2>
+                        <p>We are committed to providing our customers with the best possible service.</p>
+                    </div>
+                    <div class="wy-grid">
+                        <article class="reveal wy-card wy-dark">
+                            <h3>High-speed connectivity</h3>
+                            <p>Blazing fast internet and powerful computers for all your needs without interruptions.</p>
+                            <span class="wy-icon"><i class="fa-solid fa-bolt"></i></span>
+                        </article>
+                        <article class="reveal wy-card wy-light">
+                            <h3>Efficient service</h3>
+                            <p>We aim to get routine jobs done promptly and keep you informed.</p>
+                            <span class="wy-icon"><i class="fa-solid fa-shield"></i></span>
+                        </article>
+                        <article class="reveal wy-card wy-light">
+                            <h3>Friendly Guidance</h3>
+                            <p>We explain the process and help you understand your options.</p>
+                            <span class="wy-icon"><i class="fa-solid fa-rocket"></i></span>
+                        </article>
+                        <article class="reveal wy-card wy-dark">
+                            <h3>Respect for privacy</h3>
+                            <p>Your files matter. We encourage safe handling and sign-out habits.</p>
+                            <span class="wy-icon"><i class="fa-solid fa-lock"></i></span>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+                <section class="ab">
+                <div class="ab-inner">
+                    <div class="ab-text reveal">
+                        <h2>About Us</h2>
+                        <p>Your favourite one-stop digital services, printing and convenient everyday solutions </p>
+                        <div class="ab-actions">
+                            <a href="Registration.html" class="ab-btn ab-btn-fill">Get started</a>
+                            <a href="#servicesId" class="ab-btn ab-btn-line">Our services</a>
+                        </div>
+                    </div>
+                    <div class="ab-stats reveal">
+                        <div class="ab-stat ab-stat-top"><h3>1000+</h3><p>Happy customers</p></div>
+                        <div class="ab-stat"><h3>10000+</h3><p>Pages printed monthly</p></div>
+                        <div class="ab-stat"><h3>98%</h3><p>Satisfaction rate</p></div>
+                        <div class="ab-stat"><h3>Mon - Sat</h3><p>8:00 AM - 9:00 PM</p></div>
+                    </div>
+                </div>
+            </section>
+
+                <div class="our-cyber reveal">
+                    <h2>Inside Alfalu Cyber Cafe</h2>
+                    <p> A closer look at our environment and the services<br> we provide</p>
+                </div>
+            
+
+                 <section class="printing-section" id="printing">
+            <div class="printing-container">
+
+        <div class="printing-info reveal" id="printId">
+            <span class="printing-tag">PRINT WITH US</span>
+            <h2>Send Documents for Printing</h2>
+            <p>
+                Need documents printed? Fill in the details below
+                and send us your printing request through WhatsApp.
+                Fast, easy and convenient!
+            </p>
+            <ul class="printing-benefits">
+                <li>✓ Black & white printing</li>
+                <li>✓ Colour printing</li>
+                <li>✓ A4 and other paper sizes</li>
+                <li>✓ Photocopying and document services</li>
+            </ul>
+        </div>
+
+        <form class="printing-form reveal" id="printingForm">
+            <h3>Printing Request</h3>
+
+            <div class="form-group">
+                <label for="customerName">Your Name</label>
+                <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="Enter your name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="documentName">Document Name</label>
+                <input
+                    type="text"
+                    id="documentName"
+                    name="documentName"
+                    placeholder="e.g. Assignment.pdf"
+                    required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="copies">Number of Copies</label>
+                    <input
+                        type="number"
+                        id="copies"
+                        name="copies"
+                        min="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="paperSize">Paper Size</label>
+                    <select id="paperSize" name="paperSize">
+                        <option value="A4">A4</option>
+                        <option value="A3">A3</option>
+                        <option value="A5">A5</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="printType">Printing Type</label>
+                <select id="printType" name="printType">
+                    <option value="Black and White">
+                        Black & White
+                    </option>
+                    <option value="Colour">
+                        Colour
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="printSide">Printing Sides</label>
+                <select id="printSide" name="printSide">
+                    <option value="Single-sided">Single-sided</option>
+                    <option value="Double-sided">Double-sided</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="instructions">
+                    Additional Instructions
+                </label>
+                <textarea
+                    id="instructions"
+                    name="instructions"
+                    rows="3"
+                    placeholder="Any special instructions? (Optional)"></textarea>
+            </div>
+            <button type="submit" class="printing-btn">
+                Send Request via WhatsApp →
+            </button>
+            <p class="printing-note">
+                After sending your request, attach your document
+                directly in the WhatsApp chat.
+            </p>
+            <p id="printMsg" class="form-msg" role="status"></p>
+        </form>
+        </div>
+        </section>
+                
+        <section class="section faq-section" id="faq">
+                <div  class="container faq-layout" >
+                <div><div class="eyebrow"><span class="eyebrow-line"></span></div><h2>Questions?<br><span>We've got you.</span></h2><p>Here are a few helpful answers
+                     before you visit.</p><a class="text-link" href="#contactId">Still need help? 
+                        Contact us <span>↗</span></a></div>
+
+            <div class="faq-list">
+          <article class="faq-item reveal"><button class="faq-question" aria-expanded="true">Can I bring my own document for printing?<span>+</span></button><div class="faq-answer"><p>Yes. Bring your file on a USB drive or ask us which digital transfer options are available. Check that the document is final before printing.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" aria-expanded="false">Can I send a document before visiting?<span>+</span></button><div class="faq-answer"><p>Yes. Fill in the printing request form on this page to send us your details on WhatsApp, then attach your document in the same chat.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" aria-expanded="false">Do you help with online applications?<span>+</span></button><div class="faq-answer"><p>We can offer general assistance with navigating forms and preparing documents. You should review every entry yourself and keep control of your passwords, PINs and verification codes.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" aria-expanded="false">How much will my job cost?<span>+</span></button><div class="faq-answer"><p>Costs depend on page count, colour coverage, paper size, finishing and complexity. Ask for a quote before confirming a larger job.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" aria-expanded="false">Can you design a CV, poster or business card?<span>+</span></button><div class="faq-answer"><p>Yes, we can. Share your requirements, content, preferred style and deadline so the final scope can be agreed.</p></div></article>
+          <article class="faq-item reveal"><button class="faq-question" aria-expanded="false">What happens to my documents after printing?<span>+</span></button><div class="faq-answer"><p>Ask staff about their file-retention policy. For sensitive documents, use a trusted device, avoid leaving copies behind, sign out of accounts and request deletion of temporary files where appropriate.</p></div></article>
+            </div>
+                 </div>
+        </section>
+
+     <section id="contactId">
+             <div class="Touch reveal">
+                    <h1>We Are Here to Help</h1>
+                    <p>Contact us and let us know how we can assist you</p>
+                </div>
+                </section>
+
+            <div class="columns">
+                <div class="column reveal">
+                    <h3>Send us a message</h3><br>
+                    Full name:<br>
+                    <input type="text" name="name" id="contactName" placeholder=""><br>
+                    Email or Mobile:<br>
+                    <input type="text" name="email" id="contactReply" placeholder=""><br>
+                    Subject:<br>
+                    <input type="text" name="subject" id="contactSubject" placeholder=""><br>
+                    Message:<br>
+                    <textarea name="message" id="contactMessage" rows="4"></textarea><br>
+                    <br>
+                    <button type="button" class="send" id="sendMessage"> <i class="fa-brands fa-telegram"></i>
+                        Send us a message</button>
+                    <p id="contactMsg" class="form-msg" role="status"></p>
+                </div>
+
+                <div class="column reveal">
+                    <a class="map-link"
+                 href="https://maps.app.goo.gl/pnEBtLHXUbkJNGW76"
+                                 target="_blank" rel="noopener">
+                    <img src="maps.png" alt="Map showing Alfalu Cyber in Chogoria. Opens Google Maps"><br>
+                    <i class="fa-solid fa-location-dot"></i> Chogoria town, Behind KCB bank  ↗️</a><br>
+                    <br><i class="fa-solid fa-phone"></i> 0720910760 / 0720916740<br>
+                    <br><i class="fa-solid fa-envelope"></i> alfalucyber@gmail.com<br>
+                    <br><i class="fa-solid fa-clock"></i> Mon - Sat: 8:00 AM - 9:00 PM<br>
+                </div>
+            </div>
+               <section class="tm" id="ratingsId">
+                <div class="tm-head reveal">
+                    <h2>Good work speaks for itself</h2>
+                    <p>What our customers say about us</p>
+                </div>
+                <div class="tm-grid">
+                    <article class="tm-card tm-orange reveal">
+                        <div class="tm-box">
+                            <img src="kollin.png" alt="ArtByKollin">
+                            <h3>ArtByKollin</h3>
+                            <div class="stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                </div>
+                        </div>
+                        <p>Great customer service!<br>My documents were handled professionally,<br>and the services was quick.
+                        I'll definitely be coming back</p>
+                    </article>
+                    <article class="tm-card tm-blue reveal">
+                        <div class="tm-box">
+                            <img src="roykeane-avatar.jpg" alt="RoykeaneX">
+                            <h3>RoykeaneX</h3>
+                            <div class="stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                </div>
+                        </div>
+                        <p>The staff are welcoming, patient and always ready to help. They make getting things done so much easier</p>
+                    </article>
+                    <article class="tm-card tm-blue reveal">
+                        <div class="tm-box">
+                            <img src="alfred.jpg" alt="Alfred">
+                            <h3>Alfred</h3>
+                            <div class="stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                </div>
+                        </div>
+                        <p>I had a great experience wuth their printing services.
+                        Everything was done neatly and within a short time. Highly recommend!</p>
+                    </article>
+                    <article class="tm-card tm-orange reveal">
+                        <div class="tm-box">
+                            <img src="lucy.jpg" alt="Lucy">
+                            <h3>Lucy</h3>
+                            <div class="stars" role="img" aria-label="5 out of 5 stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                 <i class="fa-solid fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                </div>
+                        </div>
+                        <p>Alfalu Cyber Cafe offers convenient services at reasonable prices. It's a great place
+                            to get your everyday digital tasks done
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+                <section id="aboutId">
+                <footer class="footer">
+                    <div class="footer-container">
+
+                        <div class="aboutus-col">
+                            <h3>About Us</h3>
+                            <p>Alfalu Cyber is your trusted destination for digital 
+                                services, printing, document solutions and everyday 
+                                technology needs.<br>
+                            </p><br>
+                            <a href="https://wa.me/254720910760" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-facebook"></i>
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </div>
+                         <div class="aboutus-col">
+                            <h3>Quick links</h3>
+                            <ul>
+                            <li><a href="#">Home</a></li>
+                             <li><a href="#featureId">Features</a></li>
+                              <li><a href="#servicesId">Services</a></li>
+                              <li><a href="#printId">Printing</a></li>
+                              <li><a href="#faq">FAQ</a></li>
+                            </ul>
+                        </div>
+                         <div class="aboutus-col">
+                            <h3>Services</h3>
+                            <ul>
+                            <li><a href="#servicesId">Printing and scanning</a></li>
+                             <li><a href="#servicesId">Computer access</a></li>
+                              <li><a href="#servicesId">Online fill up</a></li>
+                               <li><a href="#servicesId">Money withdrawal</a></li>
+                               <li><a href="#servicesId">Online services</a></li>
+                                </ul>
+                        </div>
+                        <div class="aboutus-col">
+                            <h3>Contact Us</h3>
+                             <i class="fa-solid fa-location-dot"></i> Chogoria town, Behind KCB bank<br>
+                            <br><i class="fa-solid fa-phone"></i> 0720910760 / 0720916740<br>
+                            <br><i class="fa-solid fa-envelope"></i> alfalucyber@gmail.com<br>
+                            <br><i class="fa-solid fa-clock"></i> Mon - Sat: 8:00 AM - 9:00 PM<br>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <span>Copyright &copy; 2026 Alfalu Cyber. All Rights Reserved.</span>
+                        <nav aria-label="Policies">
+                            <a href="Policies.html">All Policies</a>
+                            <a href="privacy-policy.html">Privacy Policy</a>
+                            <a href="terms-and-conditions.html">Terms and Conditions</a>
+                            <a href="cookie-policy.html">Cookie Policy</a>
+                            <a href="data-protection.html">Data Protection</a>
+                            <a href="printing-terms.html">Printing Terms</a>
+                        </nav>
+                    </div>
+                </footer>
+                 </section>
+                <a href="https://wa.me/254720910760" class="whatsapp"> <i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="back-to-top"> ↑ </a>
+    </body>
+</html>

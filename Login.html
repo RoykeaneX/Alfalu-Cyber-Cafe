@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Alfalu Cyber</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Inter:wght@400;500&family=Orbitron:wght@800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+<body>
+        <div class="Navbar">
+            <div class="logo">
+            <img src="logo.png" alt="logo" />
+            </div>
+              <button class="mobile-menu-toggle" type="button"
+                      aria-label="Open navigation menu" aria-expanded="false"
+                      aria-controls="site-navigation">
+                  <i class="fa-solid fa-bars"></i>
+              </button>
+              <div class="nav-links" id="site-navigation">   
+            <a href="index.html">Home</a>
+            <a href="index.html#servicesId">Services</a>
+            <a href="index.html#contactId">Contact</a>
+            <a href="index.html#aboutId">About</a>
+
+              <div class="dropdown">
+                <button class="drop-button" onclick="toggleDropDown()">
+                    More <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-options"
+                id="dropdownOptions">
+                <a href="#featureId"><i class="fa-solid fa-star"></i> Features</a>
+                     <a href="index.html#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                    
+                </div>
+                </div>
+              </div>
+
+              <div class="space"></div>
+            <div class="nav-right">
+                <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to dark mode"><i class="fa-solid fa-sun"></i></button>
+            </div>
+
+            <div class="account-menu">
+            <button type="button" class="account" onclick="accountButton()" aria-expanded="false">
+                <i class="fa-regular fa-circle-user"></i> Account
+                <span> <i class="fa-solid fa-chevron-down"></i></span>
+            </button>
+            <div class="dropdown-options" id="drop">
+                <a href="Login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+                <a href="Registration.html"><i class="fa-solid fa-user-plus"></i> Register</a>
+            </div>
+            </div>
+        </div>
+
+    <div class="auth-page">
+    <a class="brand" href="index.html">
+        </i> Alfalu <span>Cyber</span>
+    </a>
+
+    <main class="auth-card">
+        <p class="subtitle">Please enter your details</p>
+        <h1>Welcome back</h1>
+        <form id="signinForm" novalidate>
+            <input type="email" id="email" placeholder="Email address" aria-label="Email address" autocomplete="email">
+            <input type="password" id="password" placeholder="Password" aria-label="Password" autocomplete="current-password">
+            <div class="options">
+                <label><input type="checkbox" id="remember"> Remember for 30 days</label>
+                <button type="button" class="text-button" id="forgot">Forgot password</button>
+            </div>
+            <button type="submit" class="primary">Sign in</button>
+            <button type="button" class="google" id="google">
+                <i class="fa-brands fa-google"></i> Sign in with Google
+            </button>
+            <p class="message" id="message" role="status"></p>
+        </form>
+
+        <!-- Forgot password: email a code, then set a new password -->
+        <form id="resetForm" novalidate hidden>
+            <p class="subtitle">Reset your password</p>
+            <input type="email" id="resetEmail" placeholder="Email address" aria-label="Email address" autocomplete="email">
+            <button type="button" class="primary" id="sendCode">Send me a code</button>
+            <div id="resetStep2" hidden>
+                <input type="text" id="resetCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code from your email" aria-label="Code from your email" style="margin-top:30px">
+                <input type="password" id="newPassword" placeholder="New password" aria-label="New password" autocomplete="new-password">
+                <input type="password" id="newPassword2" placeholder="Repeat new password" aria-label="Repeat new password" autocomplete="new-password">
+                <button type="submit" class="primary">Set new password</button>
+            </div>
+            <p class="options" style="margin-top:20px;justify-content:center">
+                <button type="button" class="text-button" id="backToLogin">Back to sign in</button>
+            </p>
+            <p class="message" id="resetMessage" role="status"></p>
+        </form>
+        <p class="switch-page">Don't have an account? <a href="Registration.html">Sign up</a></p>
+    </main>
+    </div>
+
+                <section id="aboutId">
+                <footer class="footer">
+                    <div class="footer-container">
+
+                        <div class="aboutus-col">
+                            <h3>About Us</h3>
+                            <p>Alfalu Cyber is your<br>favourite digital hub
+                            ,dedicated to providing comprehensive<br>
+                            services for academic success.<br>
+                            </p><br>
+                            <a href="https://wa.me/254720910760" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <i class="fa-brands fa-instagram"></i>
+                            <i class="fa-brands fa-facebook"></i>
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </div>
+                         <div class="aboutus-col">
+                            <h3>Quick links</h3>
+                            <ul>
+                            <li><a href="index.html">Home</a></li>
+                             <li><a href="index.html#featureId">Features</a></li>
+                              <li><a href="index.html#servicesId">Services</a></li>
+                            </ul>
+                        </div>
+                         <div class="aboutus-col">
+                            <h3>Services</h3>
+                            <ul>
+                            <li><a href="index.html#servicesId">Printing and scanning</a></li>
+                             <li><a href="index.html#servicesId">Computer access</a></li>
+                              <li><a href="index.html#servicesId">Online fill up</a></li>
+                               <li><a href="index.html#servicesId">Money withdrawal</a></li>
+                               <li><a href="index.html#servicesId">Online services</a></li>
+                                </ul>
+                        </div>
+                        <div class="aboutus-col">
+                            <h3>Contact Us</h3>
+                             <i class="fa-solid fa-location-dot"></i> Chogoria town, Behind KCB bank<br>
+                            <br><i class="fa-solid fa-phone"></i> 0720910760 / 0720916740<br>
+                            <br><i class="fa-solid fa-envelope"></i> alfalucyber@gmail.com<br>
+                            <br><i class="fa-solid fa-clock"></i> Mon - Sat: 8:00 AM - 9:00 PM<br>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        &copy; 2026 Alfalu cyber. All Rights Reserved.
+                    </div>
+                </footer>
+                 </section>
+                <a href="https://wa.me/254720910760" class="whatsapp"> <i class="fab fa-whatsapp"></i></a>
+</body>
+</html>

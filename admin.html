@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Alfalu Cyber</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #ffffff; --text: #1b2236; --muted: #5d667d;
+    --border: #dfe3ee; --brand: #1e3a8a; --brand-text: #ffffff;
+    --unread: #eaf0ff; --danger: #b42318; --ok: #15803d;
+    --st-received: #1d4ed8; --st-printing: #b45309; --st-ready: #15803d;
+    --st-collected: #5d667d; --st-cancelled: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1420; --card: #181f2f; --text: #e8ecf6; --muted: #9aa4bd;
+      --border: #2a3350; --brand: #6f97ff; --brand-text: #0b1020;
+      --unread: #1c2744; --danger: #ff8a80; --ok: #6fdc8c;
+      --st-received: #8fb4ff; --st-printing: #fbbf24; --st-ready: #6fdc8c;
+      --st-collected: #9aa4bd; --st-cancelled: #ff8a80;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: Inter, system-ui, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+  header.top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+               justify-content: space-between; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 24px; color: var(--brand); }
+  .sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .tab { border: none; border-bottom: 3px solid transparent; border-radius: 0; background: none;
+         padding: 10px 14px; font-weight: 600; color: var(--muted); }
+  .tab.active, button.tab.active { background: none; color: var(--brand); border-bottom-color: var(--brand); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  button, .btn, select { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px;
+                 border: 1px solid var(--border); background: var(--card); color: var(--text);
+                 cursor: pointer; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+  button:hover, .btn:hover, select:hover { border-color: var(--brand); }
+  button.active { background: var(--brand); color: var(--brand-text); border-color: var(--brand); }
+  button.tab { border-radius: 0; border-width: 0 0 3px 0; }
+  button.danger { color: var(--danger); }
+  button:disabled, select:disabled { opacity: .5; cursor: default; }
+  .spacer { flex: 1; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; }
+  .item { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+          padding: 16px; margin-bottom: 12px; }
+  .item.unread { background: var(--unread); border-left: 4px solid var(--brand); }
+  .item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: center; }
+  .item-name { font-weight: 600; }
+  .item-time { color: var(--muted); font-size: 13px; }
+  .item-contact { font-size: 14px; margin: 2px 0 8px; }
+  .item-contact a { color: var(--brand); }
+  .item-title { font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; }
+  .item-meta { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+  .item-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .badge { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; }
+  .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; }
+  .st-received { color: var(--st-received); } .st-printing { color: var(--st-printing); }
+  .st-ready { color: var(--st-ready); } .st-collected { color: var(--st-collected); }
+  .st-cancelled { color: var(--st-cancelled); }
+  .empty { color: var(--muted); text-align: center; padding: 30px 0; }
+  .status { min-height: 20px; font-size: 14px; color: var(--muted); }
+  .status.error { color: var(--danger); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1><i class="fa-solid fa-user-shield"></i> <span id="pageTitle">Alfalu Cyber Admin</span></h1>
+      <p class="sub" id="who">Checking your login...</p>
+    </div>
+    <div>
+      <a class="btn" href="index.html"><i class="fa-solid fa-house"></i> Back to site</a>
+      <button id="logout" type="button" hidden><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+    </div>
+  </header>
+
+  <section id="gate" class="box" hidden>
+    <p>Please log in to see this page.</p>
+    <a class="btn" href="Login.html"><i class="fa-solid fa-right-to-bracket"></i> Go to login</a>
+  </section>
+
+  <section id="denied" class="box" hidden>
+    <p>This account does not have admin access.</p>
+    <a class="btn" href="index.html">Back to the site</a>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabJobs">Print jobs <span id="tabJobsCount"></span></button>
+      <button type="button" class="tab" id="tabMessages">Messages <span id="tabMessagesCount"></span></button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+
+    <!-- PRINT JOBS -->
+    <div id="viewJobs">
+      <div class="bar">
+        <button type="button" id="jobsActive" class="active">Active</button>
+        <button type="button" id="jobsAll">All</button>
+        <span class="spacer"></span>
+        <button type="button" id="refreshJobs"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div id="jobsList"></div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div id="viewMessages" hidden>
+      <div class="bar">
+        <button type="button" id="msgAll" class="active">All</button>
+        <button type="button" id="msgUnread">Unread</button>
+        <span class="spacer"></span>
+        <button type="button" id="refreshMessages"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+      <div id="msgList"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// The URL and publishable key are public by design. What protects the data is
+// Row Level Security in the database: only accounts with role = 'admin' can read
+// everyone's messages and print jobs. This page only HIDES things for convenience.
+const SUPABASE_URL = "https://amckkdfvfcovpgbgcvjs.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OT_Vr1rmT8rGfFqqmqOjDw_SO7pbEt9";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const STATUSES = ["received", "printing", "ready", "collected", "cancelled"];
+const LABELS = {
+  received: "Received", printing: "Printing", ready: "Ready for collection",
+  collected: "Collected", cancelled: "Cancelled"
+};
+const ACTIVE = ["received", "printing", "ready"];
+
+// Staff accounts see print jobs and can change their status. Only admins also get
+// messages and the Delete buttons. (The database enforces this; the page just hides it.)
+let isAdmin = false;
+let messages = [], jobs = [];
+let msgFilter = "all", jobFilter = "active";
+
+function setStatus(text, isError) {
+  $("status").textContent = text || "";
+  $("status").className = "status" + (isError ? " error" : "");
+}
+function showOnly(id) {
+  ["gate", "denied", "panel"].forEach(name => { $(name).hidden = name !== id; });
+}
+const fmtTime = iso => new Date(iso).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short" });
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function button(label, iconClass, onClick, extraClass) {
+  const b = el("button", extraClass || "");
+  b.type = "button";
+  const icon = el("i", iconClass);
+  b.append(icon, " " + label);
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+// Turn what a visitor typed into a clickable link when it looks like an email or phone.
+function contactNode(text) {
+  const span = el("span");
+  const clean = text.replace(/\s+/g, "");
+  let href = null;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) href = "mailto:" + text;
+  else if (/^(\+254|254|0)\d{9}$/.test(clean)) href = "https://wa.me/254" + clean.slice(-9);
+  if (href) {
+    const link = el("a", "", text);
+    link.href = href; link.target = "_blank"; link.rel = "noopener";
+    span.appendChild(link);
+  } else {
+    span.textContent = text;
+  }
+  return span;
+}
+
+/* ---------------- Tabs ---------------- */
+function switchTab(which) {
+  const jobsTab = which === "jobs";
+  $("viewJobs").hidden = !jobsTab;
+  $("viewMessages").hidden = jobsTab;
+  $("tabJobs").classList.toggle("active", jobsTab);
+  $("tabMessages").classList.toggle("active", !jobsTab);
+}
+$("tabJobs").addEventListener("click", () => switchTab("jobs"));
+$("tabMessages").addEventListener("click", () => switchTab("messages"));
+
+/* ---------------- Print jobs ---------------- */
+function renderJobs() {
+  const activeCount = jobs.filter(j => ACTIVE.includes(j.status)).length;
+  $("tabJobsCount").textContent = "(" + activeCount + ")";
+  $("jobsActive").classList.toggle("active", jobFilter === "active");
+  $("jobsAll").classList.toggle("active", jobFilter === "all");
+
+  const list = $("jobsList");
+  list.replaceChildren();
+  const shown = jobFilter === "active" ? jobs.filter(j => ACTIVE.includes(j.status)) : jobs;
+  if (shown.length === 0) {
+    list.appendChild(el("p", "empty", jobFilter === "active" ? "No active print jobs." : "No print jobs yet."));
+    return;
+  }
+
+  shown.forEach(job => {
+    // textContent only: customers write these fields, so never insert them as HTML.
+    const card = el("article", "item" + (job.status === "received" ? " unread" : ""));
+
+    const head = el("div", "item-head");
+    const nameWrap = el("span", "item-name", job.customer_name);
+    if (job.user_id) nameWrap.append(" ", el("span", "tag", "has account"));
+    const right = el("span");
+    right.append(el("span", "badge st-" + job.status, LABELS[job.status] || job.status), " ",
+                 el("span", "item-time", fmtTime(job.created_at)));
+    head.append(nameWrap, right);
+
+    const title = el("div", "item-title", job.document_name);
+    const meta = el("div", "item-meta", [
+      job.copies + (job.copies === 1 ? " copy" : " copies"),
+      job.paper_size, job.print_type, job.print_side
+    ].join(" · "));
+    card.append(head, title, meta);
+
+    if (job.instructions) card.appendChild(el("div", "item-body", "Note: " + job.instructions));
+
+    const actions = el("div", "item-actions");
+    const select = el("select");
+    STATUSES.forEach(s => {
+      const option = el("option", "", LABELS[s]);
+      option.value = s;
+      if (s === job.status) option.selected = true;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", () => setJobStatus(job, select.value, select));
+    actions.append(el("span", "item-meta", "Status:"), select);
+    if (isAdmin) actions.append(button("Delete", "fa-solid fa-trash", () => removeJob(job), "danger"));
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+async function loadJobs() {
+  const { data, error } = await db.from("print_requests").select("*").order("created_at", { ascending: false });
+  if (error) {
+    console.error("Load jobs error:", error);
+    setStatus("Could not load print jobs: " + error.message, true);
+    return;
+  }
+  jobs = data;
+  renderJobs();
+}
+
+async function setJobStatus(job, status, select) {
+  select.disabled = true;
+  const { error } = await db.from("print_requests").update({ status }).eq("id", job.id);
+  select.disabled = false;
+  if (error) {
+    console.error("Status error:", error);
+    select.value = job.status;
+    return setStatus("Could not update status: " + error.message, true);
+  }
+  setStatus("");
+  job.status = status;
+  renderJobs();
+}
+
+async function removeJob(job) {
+  if (!confirm("Delete the print job \"" + job.document_name + "\" from " + job.customer_name + "? This cannot be undone.")) return;
+  const { error } = await db.from("print_requests").delete().eq("id", job.id);
+  if (error) {
+    console.error("Delete error:", error);
+    return setStatus("Could not delete: " + error.message, true);
+  }
+  jobs = jobs.filter(j => j.id !== job.id);
+  renderJobs();
+}
+
+$("jobsActive").addEventListener("click", () => { jobFilter = "active"; renderJobs(); });
+$("jobsAll").addEventListener("click", () => { jobFilter = "all"; renderJobs(); });
+$("refreshJobs").addEventListener("click", loadJobs);
+
+/* ---------------- Contact messages ---------------- */
+function renderMessages() {
+  const unread = messages.filter(r => !r.is_read).length;
+  $("tabMessagesCount").textContent = "(" + unread + " unread)";
+  $("msgAll").classList.toggle("active", msgFilter === "all");
+  $("msgUnread").classList.toggle("active", msgFilter === "unread");
+
+  const list = $("msgList");
+  list.replaceChildren();
+  const shown = msgFilter === "unread" ? messages.filter(r => !r.is_read) : messages;
+  if (shown.length === 0) {
+    list.appendChild(el("p", "empty", msgFilter === "unread" ? "No unread messages." : "No messages yet."));
+    return;
+  }
+
+  shown.forEach(row => {
+    const card = el("article", "item" + (row.is_read ? "" : " unread"));
+    const head = el("div", "item-head");
+    head.append(el("span", "item-name", row.full_name), el("span", "item-time", fmtTime(row.created_at)));
+
+    const contact = el("div", "item-contact");
+    contact.appendChild(contactNode(row.contact));
+    card.append(head, contact);
+
+    if (row.subject) card.appendChild(el("div", "item-title", row.subject));
+    card.appendChild(el("div", "item-body", row.message));
+
+    const actions = el("div", "item-actions");
+    actions.append(
+      button(row.is_read ? "Mark unread" : "Mark read",
+             row.is_read ? "fa-regular fa-envelope" : "fa-solid fa-check", () => toggleRead(row)),
+      button("Delete", "fa-solid fa-trash", () => removeMessage(row), "danger")
+    );
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+async function loadMessages() {
+  const { data, error } = await db.from("contact_messages").select("*").order("created_at", { ascending: false });
+  if (error) {
+    console.error("Load messages error:", error);
+    setStatus("Could not load messages: " + error.message, true);
+    return;
+  }
+  messages = data;
+  renderMessages();
+}
+
+async function toggleRead(row) {
+  const { error } = await db.from("contact_messages").update({ is_read: !row.is_read }).eq("id", row.id);
+  if (error) {
+    console.error("Update error:", error);
+    return setStatus("Could not update: " + error.message, true);
+  }
+  row.is_read = !row.is_read;
+  renderMessages();
+}
+
+async function removeMessage(row) {
+  if (!confirm("Delete this message from " + row.full_name + "? This cannot be undone.")) return;
+  const { error } = await db.from("contact_messages").delete().eq("id", row.id);
+  if (error) {
+    console.error("Delete error:", error);
+    return setStatus("Could not delete: " + error.message, true);
+  }
+  messages = messages.filter(r => r.id !== row.id);
+  renderMessages();
+}
+
+$("msgAll").addEventListener("click", () => { msgFilter = "all"; renderMessages(); });
+$("msgUnread").addEventListener("click", () => { msgFilter = "unread"; renderMessages(); });
+$("refreshMessages").addEventListener("click", loadMessages);
+
+/* ---------------- Start ---------------- */
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  window.location.href = "index.html";
+});
+
+async function init() {
+  const { data } = await db.auth.getSession();
+  const user = data.session?.user;
+  if (!user) {
+    $("who").textContent = "Not logged in";
+    return showOnly("gate");
+  }
+  $("logout").hidden = false;
+  $("who").textContent = user.email;
+
+  const { data: profile, error } = await db
+    .from("profiles").select("role").eq("id", user.id).maybeSingle();
+  if (error || !profile || !["admin", "staff"].includes(profile.role)) return showOnly("denied");
+  isAdmin = profile.role === "admin";
+
+  showOnly("panel");
+  setStatus("Loading...");
+  if (isAdmin) {
+    await Promise.all([loadJobs(), loadMessages()]);
+  } else {
+    $("pageTitle").textContent = "Alfalu Cyber Staff";
+    $("tabMessages").hidden = true;
+    await loadJobs();
+  }
+  if ($("status").className.indexOf("error") === -1) setStatus("");
+}
+init();
+</script>
+</body>
+</html>

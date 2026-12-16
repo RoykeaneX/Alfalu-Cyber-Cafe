@@ -1,0 +1,103 @@
+/* Loaded AFTER style.css. Only the sign in / sign up area is styled here,
+   so the navigation bar and footer keep their normal look. */
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 16px 60px;
+    background: #f6f7f9;
+    color: #2e2e3a;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+/* Brand name, top left */
+.brand {
+    margin-bottom: 25px;
+    font-family: "Orbitron", "Exo 2", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #2e2e3a;
+}
+.brand i, .brand span { color: #397ff9; }
+
+/* White card */
+.auth-card {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    border: 1px solid #dcdde1;
+    border-radius: 10px;
+    padding: 55px 65px 70px;
+}
+.subtitle { font-size: 20px; color: #6f7078; margin-bottom: 14px; }
+.auth-card h1 { font-family: "Exo 2", sans-serif; font-size: 40px; margin-bottom: 55px; }
+
+/* Fields and buttons */
+.auth-page input[type="email"], .auth-page input[type="password"], .auth-page input[type="text"], .primary, .google {
+    width: 100%;
+    height: 66px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 18px;
+}
+.auth-page input[type="email"], .auth-page input[type="password"], .auth-page input[type="text"] {
+    padding: 0 20px;
+    border: 1px solid #d5d6db;
+    margin-bottom: 36px;
+}
+.auth-page input:focus-visible, .auth-page button:focus-visible, .auth-page a:focus-visible {
+    outline: 3px solid #9cc0ff;
+    outline-offset: 2px;
+}
+.primary { border: none; background: #397ff9; color: white; cursor: pointer; margin-top: 8px; }
+.primary:hover { background: #2568dd; }
+.google { border: 1px solid #d5d6db; background: white; color: #2e2e3a; cursor: pointer; margin-top: 30px; }
+.google i { color: #397ff9; margin-right: 10px; }
+.google:hover { background: #f6f7f9; }
+
+/* Remember me / Forgot password */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: -16px 0 45px;
+}
+.options label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.options input { width: 19px; height: 19px; }
+.text-button {
+    border: none;
+    background: none;
+    font: inherit;
+    color: #1d63d8;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.message { text-align: center; margin-top: 12px; line-height: 1.5; }
+.message.error { color: #c62828; }
+.message.ok { color: #15803d; }
+.switch-page { text-align: center; margin-top: 16px; font-size: 18px; color: #6f7078; }
+.switch-page a { color: #1d63d8; font-size: 18px; padding: 0; margin-left: 6px; }
+
+/* Phones */
+@media (max-width: 700px) {
+    .auth-page { padding-top: 24px; }
+    .brand { font-size: 22px; }
+    .auth-card { padding: 30px 20px 35px; }
+    .subtitle { font-size: 16px; }
+    .auth-card h1 { font-size: 28px; margin-bottom: 30px; }
+    .auth-page input[type="email"], .auth-page input[type="password"], .auth-page input[type="text"], .primary, .google { height: 52px; font-size: 16px; }
+    .auth-page input[type="email"], .auth-page input[type="password"], .auth-page input[type="text"] { margin-bottom: 18px; }
+    .options { margin: 0 0 25px; }
+    .google { margin-top: 16px; }
+}
+
+/* Dark theme */
+.dark-theme .auth-page { background: #000106; color: #e8ecf5; }
+.dark-theme .auth-card { background: #111827; border-color: #293244; }
+.dark-theme .brand { color: #e8ecf5; }
+.dark-theme .subtitle, .dark-theme .switch-page { color: #b7bfd0; }
+.dark-theme .switch-page a, .dark-theme .text-button { color: #8fb4ff; }
